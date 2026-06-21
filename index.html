@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Corner | ركن القهوة الدافئ</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- 1. Header / Navbar -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <!-- Logo (Left) -->
+            <a href="#" class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#EDE0D4" stroke-width="1.5" width="28" height="28">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M6 1v3" stroke-linecap="round"/>
+                    <path d="M10 1v3" stroke-linecap="round"/>
+                    <path d="M14 1v3" stroke-linecap="round"/>
+                </svg>
+                <span class="logo-text">Cozy Corner</span>
+            </a>
+            
+            <!-- Nav Links (Right) -->
+            <nav class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#about" class="nav-link">About us</a>
+            </nav>
+            
+            <!-- Mobile Toggle -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <!-- Left Side (Dark Coffee Brown #2B1810) -->
+            <div class="hero-left">
+                <div class="slogan-wrapper">
+                    <h1 class="hero-heading" dir="ltr">
+                        <span class="word">Sip.</span>
+                        <span class="word">Chill.</span>
+                        <span class="word">Repeat.</span>
+                    </h1>
+                    <p class="hero-subtext">Baked with love, served with warmth</p>
+                </div>
+                
+                <!-- Seamless Wavy Edge SVG aligned to the right border of the left section -->
+                <div class="wavy-edge">
+                    <svg viewBox="0 0 140 1000" preserveAspectRatio="none">
+                        <path d="M0,0 L120,0 C90,180 50,320 85,500 C110,630 70,820 130,1000 L0,1000 Z" fill="#2B1810"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Right Side (Light Beige #EDE0D4) -->
+            <div class="hero-right">
+                <div class="blob-green-hero"></div>
+                <div class="hero-image-wrapper">
+                    <img src="assets/iced_coffee_hero_transparent.png" alt="Iced Coffee Cup" class="hero-cup-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Interactive Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-container">
+            <h2 class="menu-title">قائمتنا التفاعلية</h2>
+            
+            <!-- Main Display Area (Changes color based on selection) -->
+            <div class="menu-display-box" id="menuDisplayBox">
+                <!-- Navigation Arrows inside box -->
+                <button class="nav-arrow prev-arrow" id="prevArrow" aria-label="المنتج السابق">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="24" height="24">
+                        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button class="nav-arrow next-arrow" id="nextArrow" aria-label="المنتج التالي">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="24" height="24">
+                        <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+
+                <div class="display-content-grid">
+                    <!-- Left: Large Product Image -->
+                    <div class="display-image-column">
+                        <div class="product-glow"></div>
+                        <img src="assets/iced_coffee_hero_transparent.png" alt="Product Image" class="display-product-img" id="displayProductImg">
+                    </div>
+                    
+                    <!-- Right: Product Name + Short Description + Price -->
+                    <div class="display-details-column">
+                        <h3 class="display-product-title" id="displayProductTitle">قهوة مثلجة</h3>
+                        <p class="display-product-desc" id="displayProductDesc">مشروب قهوة مثلج كريمي وغني ومحضر بعناية فائقة، مغطى بطبقة من الكريمة المخفوقة الغنية وصوص الشوكولاتة اللذيذ ليعطيك الانتعاش المثالي طوال اليوم.</p>
+                        <div class="display-product-price-wrapper">
+                            <span class="price-label">السعر:</span>
+                            <span class="price-value" id="displayProductPrice">18 د.ل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Speech Bubble Cartoon Widget -->
+                <div class="speech-bubble-widget">
+                    <div class="speech-bubble">
+                        <span>لدينا مشروبات لذيذة أيضاً 👀</span>
+                    </div>
+                    <div class="bubble-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+                            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.83.493 3.543 1.348 5.015L2 22l5.01-1.34C8.463 21.506 10.17 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom: Horizontal Cards Navigation -->
+            <div class="menu-cards-tray-wrapper">
+                <div class="menu-cards-tray" id="menuCardsTray">
+                    <!-- Cards will be dynamically generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Why Choose Us Section & 5. Footer (Merged) -->
+    <section id="about" class="about-section">
+        <!-- Floating Coffee Beans / Splash background elements -->
+        <div class="bg-splashes">
+            <div class="corner-splash splash-top-left"></div>
+            <div class="corner-splash splash-bottom-right"></div>
+            <div class="flying-bean fbean-1"></div>
+            <div class="flying-bean fbean-2"></div>
+            <div class="flying-bean fbean-3"></div>
+        </div>
+
+        <div class="section-container">
+            <h2 class="about-title">لماذا تختارنا؟</h2>
+            
+            <!-- 4 points grid -->
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-emoji">☕</span>
+                    <h4 class="benefit-heading">قهوة طازجة محضرة بحب</h4>
+                    <p class="benefit-text">نختار حبوب البن بعناية فائقة ونحمصها محلياً لنقدم لك فنجان قهوة مثالي طازج ومفعم بالنكهة الغنية في كل صباح.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-emoji">🍰</span>
+                    <h4 class="benefit-heading">حلويات يدوية تُخبز يومياً</h4>
+                    <p class="benefit-text">مخبوزاتنا وحلوياتنا الفاخرة تُحضر يدوياً بكل حب وشغف من مكونات طبيعية طازجة وبشكل يومي لتناسب ذوقك الرفيع.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-emoji">🌸</span>
+                    <h4 class="benefit-heading">أجواء هادئة ودافئة</h4>
+                    <p class="benefit-text">ركننا مصمم خصيصاً ليكون ملاذك الهادئ والدافئ للاسترخاء، أو الاستمتاع بكتابك المفضل، أو قضاء وقت دافئ مع الأصدقاء.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-emoji">💬</span>
+                    <h4 class="benefit-heading">خدمة ودودة تشبه العائلة</h4>
+                    <p class="benefit-text">فريق عملنا الودود يسعى دائماً لرسم البسمة على وجهك وتقديم خدمة دافئة وراقية تشعرك بالترحاب والألفة منذ لحظة دخولك.</p>
+                </div>
+            </div>
+
+            <!-- Divider Line -->
+            <div class="footer-divider"></div>
+
+            <!-- Footer Columns -->
+            <footer class="footer-content">
+                <!-- Column 1: Find Us Here -->
+                <div class="footer-col font-serif-sub">
+                    <h5 class="footer-col-title">📍 أين تجدنا</h5>
+                    <p class="footer-info-text font-bold">Cozy Corner</p>
+                    <p class="footer-info-text">شارع البكرج، بنغازي</p>
+                    <p class="footer-info-text">مول النخلة، ليبيا</p>
+                </div>
+                
+                <!-- Vertical Divider (only visible on large screens) -->
+                <div class="vertical-divider"></div>
+
+                <!-- Column 2: Get in Touch -->
+                <div class="footer-col">
+                    <h5 class="footer-col-title">📞 تواصل معنا</h5>
+                    <p class="footer-info-text"><span>الهاتف: </span><span dir="ltr">+218925550012</span></p>
+                    <p class="footer-info-text"><span>البريد الإلكتروني: </span><span dir="ltr">hello@cozycorner.com</span></p>
+                    <p class="footer-info-text"><span>ساعات العمل: </span>يومياً من 7:00 صباحاً حتى 11:00 مساءً</p>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- JS Script -->
+    <script src="index.js"></script>
+</body>
+</html>
