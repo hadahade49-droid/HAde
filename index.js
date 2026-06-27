@@ -7,64 +7,64 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Menu Data Structure
     const menuItems = [
         {
-            id: 'iced-coffee',
-            nameAr: 'قهوة مثلجة',
-            nameEn: 'Iced Coffee',
-            desc: 'مشروب قهوة مثلج كريمي وغني ومحضر بعناية فائقة، مغطى بطبقة من الكريمة المخفوقة الغنية وصوص الشوكولاتة اللذيذ ليعطيك الانتعاش المثالي طوال اليوم.',
+            id: 'matcha-latte',
+            nameAr: 'ماتشا لاتيه دافئ',
+            nameEn: 'Classic Matcha Latte',
+            desc: 'مشروب الماتشا الياباني العضوي الفاخر، مخفوق بعناية وممزوج مع الحليب الساخن المبخر لقوام كريمي ناعم ونكهة متوازنة.',
+            price: '16 د.ل',
+            img: 'assets/matcha_cup_car.jpg',
+            themeBg: '#EAEFE9', // Warm matcha cream
+            textColor: '#2E352B'
+        },
+        {
+            id: 'iced-matcha',
+            nameAr: 'ماتشا لاتيه مثلج',
+            nameEn: 'Iced Matcha Latte',
+            desc: 'طبقات من الماتشا اليابانية المركزة مع الحليب البارد ومكعبات الثلج، يقدم تجربة منعشة وصحية لتجديد طاقتك طوال اليوم.',
             price: '18 د.ل',
-            img: 'assets/iced_coffee_hero_transparent.png',
-            themeBg: '#F3E8DB', // Creamy light coffee beige
-            textColor: '#2B1810'
+            img: 'assets/iced_matcha_latte.jpg',
+            themeBg: '#DCE7DA', // Soft sage green
+            textColor: '#2E352B'
         },
         {
-            id: 'hot-cocoa',
-            nameAr: 'كاكاو ساخن',
-            nameEn: 'Hot Cocoa',
-            desc: 'كاكاو ساخن فاخر وغني، معد من قطع الكاكاو البلجيكي الحقيقي والحليب الساخن المبخر، يعلوه طبقة من الكريمة المخفوقة وحبات المارشملو الصغيرة الذائبة.',
-            price: '15 د.ل',
-            img: 'assets/hot_cocoa.png',
-            themeBg: '#3E2519', // Deep chocolate brown
-            textColor: '#EDE0D4'
+            id: 'ds-espresso',
+            nameAr: 'إسبرسو ديز الكلاسيكي',
+            nameEn: 'D\'s Espresso',
+            desc: 'جرعة مزدوجة متوازنة من حبوب البن المحمصة بعناية فائقة من سلالة الآرابيكا الممتازة، تقدم طاقة مثالية ونكهة غنية وعميقة.',
+            price: '12 د.ل',
+            img: 'assets/cups_terrazzo.jpg',
+            themeBg: '#F5EFE6', // Warm cream concrete
+            textColor: '#352E2B'
         },
         {
-            id: 'pumpkin-spice-pie',
-            nameAr: 'فطيرة اليقطين بالبهارات',
-            nameEn: 'Pumpkin Spice Pie',
-            desc: 'شريحة من فطيرة اليقطين الخريفية الدافئة والمخبوزة يدوياً بقشرة مقرمشة، مع بهارات القرفة وجوزة الطيب والقرنفل الزكية، تُقدم مع الكريمة المخفوقة الطازجة.',
-            price: '22 د.ل',
-            img: 'assets/pumpkin_spice_pie.png',
-            themeBg: '#E28743', // Warm pumpkin orange
-            textColor: '#2B1810'
+            id: 'tote-bag',
+            nameAr: 'حقيبة الماتشا القماشية',
+            nameEn: 'Branded Tote Bag',
+            desc: 'حقيبة قماشية صديقة للبيئة مصنوعة من القطن العضوي المتين، بتصميم كلاسيكي رائع لبراند D\'s Matcha يحمل رسوماتنا الفنية المميزة.',
+            price: '45 د.ل',
+            img: 'assets/tote_bag_mockup.jpg',
+            themeBg: '#E7EAE5', // Soft white gray
+            textColor: '#2E352B'
         },
         {
-            id: 'lemon-tart',
-            nameAr: 'تارت الليمون',
-            nameEn: 'Lemon Tart',
-            desc: 'شريحة تارت فرنسي كلاسيكي بقشرة بسكويت مقرمشة وحشوة كاسترد الليمون الحامض الحلو المتوازن، مزينة بتموجات الميرنغ الإيطالي المحمص برقة.',
-            price: '19 د.ل',
-            img: 'assets/lemon_tart.png',
-            themeBg: '#FAF0D7', // Soft lemon yellow cream
-            textColor: '#2B1810'
+            id: 'matcha-cap',
+            nameAr: 'قبعة ديز ماتشا الأنيقة',
+            nameEn: 'D\'s Matcha Cap',
+            desc: 'قبعة رياضية كلاسيكية من القطن الطبيعي بلون الماتشا الأخضر المميز، مطرزة بشعار D\'s Matcha باللون الأبيض، مع حزام قابل للتعديل.',
+            price: '35 د.ل',
+            img: 'assets/cap_mockup.jpg',
+            themeBg: '#D6DFD5', // Sage gray-green
+            textColor: '#2E352B'
         },
         {
-            id: 'truffle-cake',
-            nameAr: 'كعكة الترافل والشوكولاتة',
-            nameEn: 'Truffle Cake',
-            desc: 'شريحة كعكة الشوكولاتة الداكنة الفاخرة المليئة بطبقات غنية من موس ترافل الشوكولاتة البلجيكية، والمغطاة بطبقة غاناش لامعة ولفائف الشوكولاتة الأنيقة.',
-            price: '25 د.ل',
-            img: 'assets/truffle_cake.png',
-            themeBg: '#25150E', // Decadent dark chocolate brown
-            textColor: '#EDE0D4'
-        },
-        {
-            id: 'creme-caramel',
-            nameAr: 'كريم كراميل فاخر',
-            nameEn: 'Crème Caramel',
-            desc: 'حلوى الكريم كراميل (الفلان) الكلاسيكية بقوامها المخملي الناعم والذائب في الفم، تُقدم مبردة مع صوص الكراميل الذهبي الغني الذي يغمرها بنكهة دافئة.',
-            price: '17 د.ل',
-            img: 'assets/creme_caramel.png',
-            themeBg: '#EED6B3', // Soft golden caramel beige
-            textColor: '#2B1810'
+            id: 'ceremony-set',
+            nameAr: 'طقم تحضير الماتشا الياباني',
+            nameEn: 'Matcha Ceremony Set',
+            desc: 'طقم تقليدي متكامل لتحضير الماتشا في المنزل، يشمل خفاقة الخيزران (Chasen) المصنوعة يدوياً، والملعقة التقليدية، ووعاء السيراميك الفاخر.',
+            price: '120 د.ل',
+            img: 'assets/barista_preparing.jpg',
+            themeBg: '#E9EAE7', // Plaster concrete gray
+            textColor: '#2E352B'
         }
     ];
 
@@ -144,18 +144,11 @@ document.addEventListener('DOMContentLoaded', () => {
             menuSection.style.setProperty('--menu-theme-color', item.themeBg);
             menuSection.style.setProperty('--menu-text-color', item.textColor);
             
-            // Adjust card text styles based on contrast if needed
-            if (item.textColor === '#EDE0D4') {
-                displayBox.style.background = 'rgba(43, 24, 16, 0.45)';
-                displayBox.style.borderColor = 'rgba(237, 224, 212, 0.2)';
-                displayBox.style.color = '#EDE0D4';
-                displayDesc.style.color = 'rgba(237, 224, 212, 0.8)';
-            } else {
-                displayBox.style.background = 'rgba(255, 255, 255, 0.45)';
-                displayBox.style.borderColor = 'rgba(255, 255, 255, 0.4)';
-                displayBox.style.color = '#2B1810';
-                displayDesc.style.color = 'rgba(43, 24, 16, 0.8)';
-            }
+            // Adjust card styles based on contrast and theme
+            displayBox.style.background = 'rgba(255, 255, 255, 0.75)';
+            displayBox.style.borderColor = 'rgba(126, 154, 116, 0.25)';
+            displayBox.style.color = item.textColor;
+            displayDesc.style.color = 'rgba(46, 53, 43, 0.85)';
 
             // Trigger fade-in
             displayImg.classList.remove('switching');

@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cozy Corner | ركن القهوة الدافئ</title>
+    <title>D's Matcha | السكينة في كل رشفة</title>
+    <meta name="description" content="D's Matcha - مقهى الماتشا اليابانية الفاخرة في بنغازي. تجربة فريدة من السكينة والهدوء مع أجود أنواع الماتشا العضوية.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=El+Messiri:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=El+Messiri:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
     
     <!-- Stylesheet -->
     <link rel="stylesheet" href="index.css">
@@ -16,25 +17,24 @@
 <body>
 
     <!-- 1. Header / Navbar -->
-    <header class="navbar">
+    <header class="navbar" id="navbar">
         <div class="navbar-container">
-            <!-- Logo (Left) -->
+            <!-- Logo -->
             <a href="#" class="logo">
-                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="#EDE0D4" stroke-width="1.5" width="28" height="28">
-                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M6 1v3" stroke-linecap="round"/>
-                    <path d="M10 1v3" stroke-linecap="round"/>
-                    <path d="M14 1v3" stroke-linecap="round"/>
+                <svg class="logo-icon" viewBox="0 0 100 100" fill="none" width="36" height="36">
+                    <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="3" fill="none"/>
+                    <path d="M50 22 C65 36 65 64 50 78 C35 64 35 36 50 22 Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M50 34 C60 44 60 56 50 66 C40 56 40 44 50 34 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M30 50 Q50 42 70 50" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
                 </svg>
-                <span class="logo-text">Cozy Corner</span>
+                <span class="logo-text">D's Matcha</span>
             </a>
             
-            <!-- Nav Links (Right) -->
+            <!-- Nav Links -->
             <nav class="nav-menu" id="navMenu">
-                <a href="#" class="nav-link active">Home</a>
-                <a href="#menu" class="nav-link">Menu</a>
-                <a href="#about" class="nav-link">About us</a>
+                <a href="#" class="nav-link active" id="navHome">الرئيسية</a>
+                <a href="#menu" class="nav-link" id="navMenu2">القائمة</a>
+                <a href="#about" class="nav-link" id="navAbout">من نحن</a>
             </nav>
             
             <!-- Mobile Toggle -->
@@ -48,32 +48,47 @@
 
     <!-- 2. Hero Section -->
     <section class="hero-section">
+        <!-- Subtle texture overlay -->
+        <div class="hero-texture"></div>
+        
         <div class="hero-container">
-            <!-- Left Side (Dark Coffee Brown #2B1810) -->
+            <!-- Left: Text Content -->
             <div class="hero-left">
                 <div class="slogan-wrapper">
-                    <h1 class="hero-heading" dir="ltr">
-                        <span class="word">Sip.</span>
-                        <span class="word">Chill.</span>
-                        <span class="word">Repeat.</span>
+                    <div class="brand-tag">🍃 ماتشا يابانية أصيلة</div>
+                    <h1 class="hero-heading" dir="rtl">
+                        <span class="word">السكينة.</span>
+                        <span class="word">الهدوء.</span>
+                        <span class="word">الماتشا.</span>
                     </h1>
-                    <p class="hero-subtext">Baked with love, served with warmth</p>
-                </div>
-                
-                <!-- Seamless Wavy Edge SVG aligned to the right border of the left section -->
-                <div class="wavy-edge">
-                    <svg viewBox="0 0 140 1000" preserveAspectRatio="none">
-                        <path d="M0,0 L120,0 C90,180 50,320 85,500 C110,630 70,820 130,1000 L0,1000 Z" fill="#2B1810"></path>
-                    </svg>
+                    <p class="hero-subtext" dir="rtl">السكينة في كل رشفة | ماتشا يابانية فاخرة وأجواء تملؤها البساطة والجمال.</p>
+                    <div class="hero-cta-row">
+                        <a href="#menu" class="hero-btn primary-btn">استكشف القائمة</a>
+                        <a href="#about" class="hero-btn ghost-btn">من نحن</a>
+                    </div>
                 </div>
             </div>
             
-            <!-- Right Side (Light Beige #EDE0D4) -->
+            <!-- Right: Arch Frame + Floating Logo Badge -->
             <div class="hero-right">
-                <div class="blob-green-hero"></div>
-                <div class="hero-image-wrapper">
-                    <img src="assets/iced_coffee_hero_transparent.png" alt="Iced Coffee Cup" class="hero-cup-img">
+                <!-- Floating Brand Badge -->
+                <div class="hero-glow-logo">
+                    <div class="glow-logo-content">
+                        <svg viewBox="0 0 100 100" fill="none" class="glow-logo-svg" width="44" height="44">
+                            <path d="M50 22 C65 36 65 64 50 78 C35 64 35 36 50 22 Z" fill="none" stroke="#7E9A74" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M50 34 C60 44 60 56 50 66 C40 56 40 44 50 34 Z" fill="none" stroke="#7E9A74" stroke-width="2"/>
+                            <path d="M28 50 Q50 42 72 50" stroke="#7E9A74" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </svg>
+                        <div class="glow-logo-text">D's Matcha</div>
+                        <div class="glow-logo-sub">SERENITY IN EVERY SIP</div>
+                    </div>
                 </div>
+                <!-- Arch Frame with hero image -->
+                <div class="hero-arch-frame">
+                    <img src="assets/matcha_cup_car.jpg" alt="D's Matcha - ماتشا لاتيه" class="hero-arch-img">
+                </div>
+                <!-- Decorative floating pill -->
+                <div class="hero-float-pill">🍃 عضوي 100%</div>
             </div>
         </div>
     </section>
@@ -81,125 +96,197 @@
     <!-- 3. Interactive Menu Section -->
     <section id="menu" class="menu-section">
         <div class="section-container">
-            <h2 class="menu-title">قائمتنا التفاعلية</h2>
+            <div class="section-header">
+                <span class="section-tag">قائمتنا</span>
+                <h2 class="menu-title">اكتشف تجربتنا الفريدة</h2>
+                <p class="section-subtitle">كل طلب هو رحلة من الأناقة والجودة، مُعدّ بعناية فائقة لك</p>
+            </div>
             
-            <!-- Main Display Area (Changes color based on selection) -->
+            <!-- Main Display Box -->
             <div class="menu-display-box" id="menuDisplayBox">
-                <!-- Navigation Arrows inside box -->
+                <!-- Navigation Arrows -->
                 <button class="nav-arrow prev-arrow" id="prevArrow" aria-label="المنتج السابق">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="24" height="24">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
                         <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </button>
                 <button class="nav-arrow next-arrow" id="nextArrow" aria-label="المنتج التالي">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="24" height="24">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
                         <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </button>
 
                 <div class="display-content-grid">
-                    <!-- Left: Large Product Image -->
+                    <!-- Left: Product Image -->
                     <div class="display-image-column">
                         <div class="product-glow"></div>
-                        <img src="assets/iced_coffee_hero_transparent.png" alt="Product Image" class="display-product-img" id="displayProductImg">
+                        <img src="assets/matcha_cup_car.jpg" alt="ماتشا لاتيه دافئ" class="display-product-img" id="displayProductImg">
                     </div>
                     
-                    <!-- Right: Product Name + Short Description + Price -->
+                    <!-- Right: Product Details -->
                     <div class="display-details-column">
-                        <h3 class="display-product-title" id="displayProductTitle">قهوة مثلجة</h3>
-                        <p class="display-product-desc" id="displayProductDesc">مشروب قهوة مثلج كريمي وغني ومحضر بعناية فائقة، مغطى بطبقة من الكريمة المخفوقة الغنية وصوص الشوكولاتة اللذيذ ليعطيك الانتعاش المثالي طوال اليوم.</p>
+                        <div class="product-badge" id="displayProductBadge">مشروب ساخن</div>
+                        <h3 class="display-product-title" id="displayProductTitle">ماتشا لاتيه دافئ</h3>
+                        <p class="display-product-desc" id="displayProductDesc">مشروب الماتشا الياباني العضوي الفاخر، مخفوق بعناية وممزوج مع الحليب الساخن المبخر لقوام كريمي ناعم ونكهة متوازنة.</p>
                         <div class="display-product-price-wrapper">
                             <span class="price-label">السعر:</span>
-                            <span class="price-value" id="displayProductPrice">18 د.ل</span>
+                            <span class="price-value" id="displayProductPrice">16 د.ل</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Speech Bubble Cartoon Widget -->
+                <!-- Speech Bubble Widget -->
                 <div class="speech-bubble-widget">
                     <div class="speech-bubble">
-                        <span>لدينا مشروبات لذيذة أيضاً 👀</span>
+                        <span>هل جربت طقم الماتشا الياباني؟ 🍵</span>
                     </div>
                     <div class="bubble-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22">
                             <path d="M12 2C6.477 2 2 6.477 2 12c0 1.83.493 3.543 1.348 5.015L2 22l5.01-1.34C8.463 21.506 10.17 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
                 </div>
             </div>
 
-            <!-- Bottom: Horizontal Cards Navigation -->
+            <!-- Cards Tray -->
             <div class="menu-cards-tray-wrapper">
                 <div class="menu-cards-tray" id="menuCardsTray">
-                    <!-- Cards will be dynamically generated by JS -->
+                    <!-- Generated by JS -->
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. Why Choose Us Section & 5. Footer (Merged) -->
+    <!-- 4. About / Why Choose Us Section -->
     <section id="about" class="about-section">
-        <!-- Floating Coffee Beans / Splash background elements -->
+        <!-- Ambient Backgrounds -->
         <div class="bg-splashes">
             <div class="corner-splash splash-top-left"></div>
             <div class="corner-splash splash-bottom-right"></div>
-            <div class="flying-bean fbean-1"></div>
-            <div class="flying-bean fbean-2"></div>
-            <div class="flying-bean fbean-3"></div>
+            <div class="glass-ambient-blob ambient-1"></div>
+            <div class="glass-ambient-blob ambient-2"></div>
         </div>
 
         <div class="section-container">
-            <h2 class="about-title">لماذا تختارنا؟</h2>
+            <div class="section-header">
+                <span class="section-tag">قصتنا</span>
+                <h2 class="about-title">لماذا تختار D's Matcha؟</h2>
+                <p class="section-subtitle" style="color: rgba(46,53,43,0.7)">نحن لسنا مجرد مقهى — نحن تجربة سكينة متكاملة</p>
+            </div>
             
-            <!-- 4 points grid -->
+            <!-- 4 Benefits Grid -->
             <div class="benefits-grid">
                 <div class="benefit-card">
-                    <span class="benefit-emoji">☕</span>
-                    <h4 class="benefit-heading">قهوة طازجة محضرة بحب</h4>
-                    <p class="benefit-text">نختار حبوب البن بعناية فائقة ونحمصها محلياً لنقدم لك فنجان قهوة مثالي طازج ومفعم بالنكهة الغنية في كل صباح.</p>
+                    <div class="benefit-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="46" height="46">
+                            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z" stroke-linecap="round"/>
+                            <path d="M12 6v12M8 10c0 4 8 4 8 0" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 12c3-1 9-1 12 0" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="benefit-heading">ماتشا يابانية أصيلة</h4>
+                    <p class="benefit-text">نستورد أوراق شاي الماتشا العضوية الاحتفالية مباشرة من مزارع أوجي في كيوتو باليابان، لنضمن لك المذاق الأصيل والفوائد الصحية الغنية.</p>
                 </div>
                 
                 <div class="benefit-card">
-                    <span class="benefit-emoji">🍰</span>
-                    <h4 class="benefit-heading">حلويات يدوية تُخبز يومياً</h4>
-                    <p class="benefit-text">مخبوزاتنا وحلوياتنا الفاخرة تُحضر يدوياً بكل حب وشغف من مكونات طبيعية طازجة وبشكل يومي لتناسب ذوقك الرفيع.</p>
+                    <div class="benefit-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="46" height="46">
+                            <path d="M17.5 19.5c-1.8 0-3.3-1.2-3.8-2.8-.5 1.6-2 2.8-3.8 2.8s-3.3-1.2-3.8-2.8c-.5 1.6-2 2.8-3.8 2.8h-.5L2 16l3.5-3.5h.5c1.8 0 3.3 1.2 3.8 2.8.5-1.6 2-2.8 3.8-2.8s3.3 1.2 3.8 2.8c.5-1.6 2-2.8 3.8-2.8h.5l3.5 3.5-3.5 3.5h-.5z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="benefit-heading">مخبوزات طازجة يومياً</h4>
+                    <p class="benefit-text">نقدم تشكيلة فريدة مخبوزة يدوياً وبحب في مقهانا كل صباح، تتنوع بين الكرواسون الهش وخبز الليمون، لتكتمل معها جودة كوبك.</p>
                 </div>
                 
                 <div class="benefit-card">
-                    <span class="benefit-emoji">🌸</span>
-                    <h4 class="benefit-heading">أجواء هادئة ودافئة</h4>
-                    <p class="benefit-text">ركننا مصمم خصيصاً ليكون ملاذك الهادئ والدافئ للاسترخاء، أو الاستمتاع بكتابك المفضل، أو قضاء وقت دافئ مع الأصدقاء.</p>
+                    <div class="benefit-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="46" height="46">
+                            <path d="M5 21V9a7 7 0 0 1 14 0v12M3 21h18" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 9v5M9 12h6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 class="benefit-heading">أجواء السكينة والهدوء</h4>
+                    <p class="benefit-text">صممنا مساحتنا بمفهوم الجاباندي البسيط، بأقواس خرسانية مريحة وإضاءة دافئة تجعل من زيارتك تجربة مريحة للأعصاب وللروح.</p>
                 </div>
                 
                 <div class="benefit-card">
-                    <span class="benefit-emoji">💬</span>
-                    <h4 class="benefit-heading">خدمة ودودة تشبه العائلة</h4>
-                    <p class="benefit-text">فريق عملنا الودود يسعى دائماً لرسم البسمة على وجهك وتقديم خدمة دافئة وراقية تشعرك بالترحاب والألفة منذ لحظة دخولك.</p>
+                    <div class="benefit-icon-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="46" height="46">
+                            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 14c1.5 2 4.5 2 6 0M9 9h.01M15 9h.01" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h4 class="benefit-heading">مجتمع تملؤه الصداقة</h4>
+                    <p class="benefit-text">يتميز فريقنا بلطفه الشديد وحبه للماتشا، ويسعى دائماً لخلق روابط عائلية وثيقة مع روادنا وتلبية طلباتهم بكل ترحاب وود.</p>
                 </div>
             </div>
 
-            <!-- Divider Line -->
+            <!-- Visual Showcase Grid -->
+            <div class="interior-showcase-grid">
+                <div class="showcase-card large-showcase">
+                    <div class="showcase-img-wrapper">
+                        <img src="assets/interior_1.jpg" alt="جلسات كافيه ديز ماتشا الهادئة" class="showcase-img">
+                        <div class="showcase-overlay">
+                            <span>ركن السكينة والاسترخاء</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-img-wrapper">
+                        <img src="assets/interior_2.jpg" alt="بار التحضير والمنيو الخشبي" class="showcase-img">
+                        <div class="showcase-overlay">
+                            <span>بار تحضير الماتشا والقهوة المختصة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <div class="showcase-img-wrapper">
+                        <img src="assets/branding_graphic.jpg" alt="رسومات توضيحية لبراند ديز ماتشا" class="showcase-img">
+                        <div class="showcase-overlay">
+                            <span>هويتنا البصرية الفنية والدافئة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
             <div class="footer-divider"></div>
 
-            <!-- Footer Columns -->
-            <footer class="footer-content">
-                <!-- Column 1: Find Us Here -->
-                <div class="footer-col font-serif-sub">
-                    <h5 class="footer-col-title">📍 أين تجدنا</h5>
-                    <p class="footer-info-text font-bold">Cozy Corner</p>
-                    <p class="footer-info-text">شارع البكرج، بنغازي</p>
-                    <p class="footer-info-text">مول النخلة، ليبيا</p>
+            <!-- Footer -->
+            <footer class="footer-content-wrapper">
+                <div class="footer-barista-card">
+                    <div class="barista-arch-frame">
+                        <img src="assets/barista_serving.jpg" alt="خبير الماتشا يرحب بكم" class="barista-img">
+                    </div>
+                    <div class="barista-text-bubble">
+                        <p>أهلاً بكم في عالم ديز ماتشا! ننتظر زيارتكم لتجربة السكينة الحقيقية ✨</p>
+                    </div>
                 </div>
-                
-                <!-- Vertical Divider (only visible on large screens) -->
-                <div class="vertical-divider"></div>
 
-                <!-- Column 2: Get in Touch -->
-                <div class="footer-col">
-                    <h5 class="footer-col-title">📞 تواصل معنا</h5>
-                    <p class="footer-info-text"><span>الهاتف: </span><span dir="ltr">+218925550012</span></p>
-                    <p class="footer-info-text"><span>البريد الإلكتروني: </span><span dir="ltr">hello@cozycorner.com</span></p>
-                    <p class="footer-info-text"><span>ساعات العمل: </span>يومياً من 7:00 صباحاً حتى 11:00 مساءً</p>
+                <div class="footer-main-columns">
+                    <!-- Column 1: Location -->
+                    <div class="footer-col">
+                        <h5 class="footer-col-title">📍 أين تجدنا</h5>
+                        <p class="footer-info-text font-bold">D's Matcha</p>
+                        <p class="footer-info-text">شارع البكرج، بنغازي</p>
+                        <p class="footer-info-text">مول النخلة، ليبيا</p>
+                    </div>
+                    
+                    <!-- Divider -->
+                    <div class="vertical-divider"></div>
+        
+                    <!-- Column 2: Contact -->
+                    <div class="footer-col">
+                        <h5 class="footer-col-title">📞 تواصل معنا</h5>
+                        <p class="footer-info-text"><span>الهاتف: </span><span dir="ltr">+218925550012</span></p>
+                        <p class="footer-info-text"><span>البريد الإلكتروني: </span><span dir="ltr">hello@dsmatcha.com</span></p>
+                        <p class="footer-info-text"><span>ساعات العمل: </span>يومياً من 7:00 صباحاً حتى 11:00 مساءً</p>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="footer-copyright">
+                    <p>© 2026 D's Matcha · صُنع بـ 🍃 في بنغازي</p>
                 </div>
             </footer>
         </div>
