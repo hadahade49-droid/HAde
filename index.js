@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'matcha-latte',
             nameAr: 'ماتشا لاتيه دافئ',
             nameEn: 'Classic Matcha Latte',
+            badgeAr: 'مشروب ساخن',
             desc: 'مشروب الماتشا الياباني العضوي الفاخر، مخفوق بعناية وممزوج مع الحليب الساخن المبخر لقوام كريمي ناعم ونكهة متوازنة.',
             price: '16 د.ل',
             img: 'assets/matcha_cup_car.jpg',
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'iced-matcha',
             nameAr: 'ماتشا لاتيه مثلج',
             nameEn: 'Iced Matcha Latte',
+            badgeAr: 'مشروب مثلج',
             desc: 'طبقات من الماتشا اليابانية المركزة مع الحليب البارد ومكعبات الثلج، يقدم تجربة منعشة وصحية لتجديد طاقتك طوال اليوم.',
             price: '18 د.ل',
             img: 'assets/iced_matcha_latte.jpg',
@@ -30,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'ds-espresso',
             nameAr: 'إسبرسو ديز الكلاسيكي',
             nameEn: 'D\'s Espresso',
+            badgeAr: 'قهوة مختصة',
             desc: 'جرعة مزدوجة متوازنة من حبوب البن المحمصة بعناية فائقة من سلالة الآرابيكا الممتازة، تقدم طاقة مثالية ونكهة غنية وعميقة.',
             price: '12 د.ل',
             img: 'assets/cups_terrazzo.jpg',
@@ -40,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'tote-bag',
             nameAr: 'حقيبة الماتشا القماشية',
             nameEn: 'Branded Tote Bag',
+            badgeAr: 'منتجاتنا الملهمة',
             desc: 'حقيبة قماشية صديقة للبيئة مصنوعة من القطن العضوي المتين، بتصميم كلاسيكي رائع لبراند D\'s Matcha يحمل رسوماتنا الفنية المميزة.',
             price: '45 د.ل',
             img: 'assets/tote_bag_mockup.jpg',
@@ -50,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'matcha-cap',
             nameAr: 'قبعة ديز ماتشا الأنيقة',
             nameEn: 'D\'s Matcha Cap',
+            badgeAr: 'منتجاتنا الملهمة',
             desc: 'قبعة رياضية كلاسيكية من القطن الطبيعي بلون الماتشا الأخضر المميز، مطرزة بشعار D\'s Matcha باللون الأبيض، مع حزام قابل للتعديل.',
             price: '35 د.ل',
             img: 'assets/cap_mockup.jpg',
@@ -60,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'ceremony-set',
             nameAr: 'طقم تحضير الماتشا الياباني',
             nameEn: 'Matcha Ceremony Set',
+            badgeAr: 'أدوات الماتشا',
             desc: 'طقم تقليدي متكامل لتحضير الماتشا في المنزل، يشمل خفاقة الخيزران (Chasen) المصنوعة يدوياً، والملعقة التقليدية، ووعاء السيراميك الفاخر.',
             price: '120 د.ل',
             img: 'assets/barista_preparing.jpg',
@@ -78,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const displayTitle = document.getElementById('displayProductTitle');
     const displayDesc = document.getElementById('displayProductDesc');
     const displayPrice = document.getElementById('displayProductPrice');
+    const displayBadge = document.getElementById('displayProductBadge');
     const prevArrow = document.getElementById('prevArrow');
     const nextArrow = document.getElementById('nextArrow');
     const cardsTray = document.getElementById('menuCardsTray');
@@ -119,6 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         displayImg.classList.add('switching');
         displayTitle.classList.add('switching');
         displayDesc.classList.add('switching');
+        if (displayBadge) displayBadge.classList.add('switching');
 
         // Transition active cards
         const allCards = document.querySelectorAll('.menu-card');
@@ -139,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
             displayTitle.textContent = item.nameAr;
             displayDesc.textContent = item.desc;
             displayPrice.textContent = item.price;
+            if (displayBadge) displayBadge.textContent = item.badgeAr;
 
             // Shift theme colors on the main section container
             menuSection.style.setProperty('--menu-theme-color', item.themeBg);
@@ -154,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
             displayImg.classList.remove('switching');
             displayTitle.classList.remove('switching');
             displayDesc.classList.remove('switching');
+            if (displayBadge) displayBadge.classList.remove('switching');
             
             isTransitioning = false;
         }, 300);
@@ -205,4 +215,41 @@ document.addEventListener('DOMContentLoaded', () => {
     menuSection.style.setProperty('--menu-theme-color', menuItems[0].themeBg);
     menuSection.style.setProperty('--menu-text-color', menuItems[0].textColor);
 
+    // 6. Welcome Splash Screen Handler
+    const welcomeSplash = document.getElementById('welcome-splash');
+    const splashVideo = document.getElementById('splash-video');
+    const skipSplash = document.getElementById('skip-splash');
+
+    if (welcomeSplash && splashVideo) {
+        // Function to fade out and hide splash
+        const hideSplash = () => {
+            welcomeSplash.classList.add('fade-out');
+            // Enable body scrolling
+            document.body.style.overflow = '';
+            
+            // Pause video and clean up DOM after transition
+            setTimeout(() => {
+                splashVideo.pause();
+                welcomeSplash.remove();
+            }, 800);
+        };
+
+        // Disable scrolling while splash is active
+        document.body.style.overflow = 'hidden';
+
+        // When video finishes, fade out
+        splashVideo.addEventListener('ended', hideSplash);
+
+        // Or if user clicks skip
+        if (skipSplash) {
+            skipSplash.addEventListener('click', hideSplash);
+        }
+
+        // Fallback: auto-hide after 8 seconds in case video fails or gets stuck
+        setTimeout(() => {
+            if (document.getElementById('welcome-splash')) {
+                hideSplash();
+            }
+        }, 8000);
+    }
 });
